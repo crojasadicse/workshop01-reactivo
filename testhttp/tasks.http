@@ -1,0 +1,31 @@
+@baseUrl = http://localhost:8080
+@contentType = application/json
+
+### Create Task
+POST {{baseUrl}}/tasks
+Content-Type: {{contentType}}
+
+{
+  "taskTitle": "Comprar leche",
+  "taskDescription": "Ir a la tienda",
+  "idState": 1,
+  "userId": 10
+}
+
+### Get Task by id
+@taskId = 1
+GET {{baseUrl}}/tasks/{{taskId}}
+
+### Update Task
+PUT {{baseUrl}}/tasks/{{taskId}}
+Content-Type: {{contentType}}
+
+{
+  "taskTitle": "Comprar leche y pan",
+  "taskDescription": "Actualizar descripción",
+  "idState": 1,
+  "userId": 10
+}
+
+### Delete Task
+DELETE {{baseUrl}}/tasks/{{taskId}}

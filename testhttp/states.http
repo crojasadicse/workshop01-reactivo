@@ -1,0 +1,27 @@
+@baseUrl = http://localhost:8080
+@contentType = application/json
+
+### Create State
+POST {{baseUrl}}/states
+Content-Type: {{contentType}}
+
+{
+  "stateDescription": "PENDIENTE xxxx",
+  "stateComment": "Estado inicial"
+}
+
+### Get State by id
+@stateId = 2
+GET {{baseUrl}}/states/{{stateId}}
+
+### Update State
+PUT {{baseUrl}}/states/{{stateId}}
+Content-Type: {{contentType}}
+
+{
+  "stateDescription": "EN_PROGRESO",
+  "stateComment": "Actualizado desde Rest Client"
+}
+
+### Delete State
+DELETE {{baseUrl}}/states/{{stateId}}
